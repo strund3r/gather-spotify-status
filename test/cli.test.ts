@@ -76,6 +76,19 @@ describe("parseFlags", () => {
     expect(() => parseFlags(["--set-config"])).toThrow(/KEY or KEY=VALUE/);
   });
 
+  test("--completions supports auto-install, shell scripts, and validates shell argument", () => {
+    expect(parseFlags(["--completions"]).completions).toBe("install");
+    expect(parseFlags(["--completions", "--debug"])).toMatchObject({ completions: "install", debug: true });
+    expect(parseFlags(["--completions", "bash"]).completions).toBe("bash");
+    expect(parseFlags(["--completions", "zsh"]).completions).toBe("zsh");
+    expect(parseFlags(["--completions", "fish"]).completions).toBe("fish");
+    expect(parseFlags(["--completions", "powershell"]).completions).toBe("powershell");
+    expect(() => parseFlags(["--completions", "cmd"])).toThrow(UsageError);
+    expect(() => parseFlags(["--completions", "cmd"])).toThrow(
+      /--completions needs "bash", "zsh", "fish", or "powershell"/,
+    );
+  });
+
   test("unknown option → UsageError with exit code 2", () => {
     try {
       parseFlags(["--wat"]);

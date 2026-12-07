@@ -129,6 +129,31 @@ describe("maybeInstall", () => {
     }
   });
 
+  test("skips copy when already running from target and configures completions", async () => {
+    const savedShell = process.env.SHELL;
+    process.env.SHELL = "/bin/zsh";
+    try {
+      let reExecCalled = false;
+      await maybeInstall({
+        compiled: true,
+        self: targetFile,
+        target: targetFile,
+        home: homeDir,
+        platform: "linux",
+        reExec: async () => {
+          reExecCalled = true;
+        },
+      });
+      expect(reExecCalled).toBe(false);
+      expect(fs.readFileSync(path.join(homeDir, ".zshrc"), "utf8")).toContain(
+        "gather-spotify-status --completions zsh",
+      );
+    } finally {
+      if (savedShell === undefined) delete process.env.SHELL;
+      else process.env.SHELL = savedShell;
+    }
+  });
+
   test("fresh install copies binary, sets executable, and reExecs", async () => {
     let reExecEnv: Record<string, string> | undefined;
     let reExecTarget: string | undefined;
