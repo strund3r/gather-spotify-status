@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Command-line flags. Pure: no I/O, so it can be unit-tested.
+import { type CompletionShell, isCompletionShell } from "./completions";
 import { APP_NAME } from "./constants";
 import { UsageError } from "./errors";
 import { DEFAULT_LOG_LINES } from "./logs";
@@ -36,6 +37,7 @@ Setup:
   --readme            Open the README (PDF) with setup instructions
   --check-update      Check for a newer version
   --update            Download, verify, and install the latest version
+  --completions [SHELL]  Enable shell tab completions (or print script for bash, zsh, fish, powershell)
   --insecure          Disable TLS verification without asking (only if TLS checks fail)
   --no-install        Run this copy as-is; don't install/upgrade it to the per-user bin folder
   -v, --version       Print the version
@@ -71,6 +73,7 @@ export interface Flags {
   /** Bare --autostart: started by the login entry. */
   autostartRun: boolean;
   autostartAction?: AutostartAction;
+  completions?: CompletionShell | "install";
   logs?: number;
   get?: SettingKey | "all";
   set: string[];
@@ -181,6 +184,17 @@ export function parseFlags(argv: readonly string[]): Flags {
         if (next === undefined) throw new UsageError("--set-config needs KEY or KEY=VALUE");
         flags.setConfig.push(next);
         i++;
+        break;
+      case "--completions":
+        if (next !== undefined && !next.startsWith("-")) {
+          if (!isCompletionShell(next)) {
+            throw new UsageError('--completions needs "bash", "zsh", "fish", or "powershell"');
+          }
+          flags.completions = next;
+          i++;
+        } else {
+          flags.completions = "install";
+        }
         break;
       default:
         throw new UsageError(`Unknown option: ${arg}`);

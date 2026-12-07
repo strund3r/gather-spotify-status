@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { err, out } from "./colors";
+import { ensureCompletions } from "./completions";
 import { APP_NAME } from "./constants";
 import { stopDaemon } from "./daemon";
 import { xdgConfigHome } from "./paths";
@@ -179,7 +180,10 @@ export async function maybeInstall(opts: MaybeInstallOptions = {}): Promise<void
   const self = opts.self ?? process.execPath;
   const target = opts.target ?? installPath(home, platform);
   const targetDir = path.dirname(target);
-  if (samePath(self, target)) return;
+  if (samePath(self, target)) {
+    ensureCompletions(home, platform);
+    return;
+  }
 
   let oldVersion: string | null = null;
   const upgrading = fs.existsSync(target);
@@ -188,6 +192,7 @@ export async function maybeInstall(opts: MaybeInstallOptions = {}): Promise<void
     if (oldVersion && compareSemver(VERSION, oldVersion) === 0) {
       console.log(out.dim(`v${VERSION} is already installed at ${target}.`));
       printNextTimeHint(ensureOnPath(targetDir, home, platform), target);
+      ensureCompletions(home, platform);
       return;
     }
     if (oldVersion && compareSemver(VERSION, oldVersion) < 0) {
@@ -251,6 +256,7 @@ export async function maybeInstall(opts: MaybeInstallOptions = {}): Promise<void
   }
 
   printNextTimeHint(ensureOnPath(targetDir, home, platform), target);
+  ensureCompletions(home, platform);
   console.log();
 
   await (opts.reExec ?? reExec)({ GSS_INSTALLED: "1" }, target);
