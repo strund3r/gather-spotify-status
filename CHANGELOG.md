@@ -2,6 +2,15 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.0](https://github.com/strund3r/gather-spotify-status/compare/v1.2.1...v1.3.0) (2026-12-09)
+
+
+### Features
+
+* **cli:** add shell tab completions ([#29](https://github.com/strund3r/gather-spotify-status/issues/29)) ([1aa2128](https://github.com/strund3r/gather-spotify-status/commit/1aa2128cde032dfe8eb7fe1d6eaa63364af6c00e))
+* **cli:** add start and restart flags ([#30](https://github.com/strund3r/gather-spotify-status/issues/30)) ([5218f6d](https://github.com/strund3r/gather-spotify-status/commit/5218f6d739195fcdf6cd3bbe6f68f80803e08bbe))
+* **notify:** send desktop alerts on expired Spotify login and repeated 403s ([#25](https://github.com/strund3r/gather-spotify-status/issues/25)) ([ac1cf61](https://github.com/strund3r/gather-spotify-status/commit/ac1cf6188a2fead454bdb37cdd5ccc1bc5c7c3a4))
+
 ## [1.2.1](https://github.com/strund3r/gather-spotify-status/compare/v1.2.0...v1.2.1) (2026-11-16)
 
 
