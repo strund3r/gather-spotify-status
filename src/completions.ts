@@ -37,9 +37,11 @@ const WORDS = {
 } as const;
 
 const OPTIONS: readonly OptionSpec[] = [
+  { long: "start", description: "Start in the background (default)" },
   { long: "status", description: "Show running status, current track, and log path" },
   { long: "doctor", description: "Run diagnostic checks" },
   { long: "stop", description: "Stop the background process and clear status" },
+  { long: "restart", description: "Restart the background process" },
   { long: "pause", description: "Temporarily pause status updates", argName: "duration", values: WORDS.pause },
   { long: "resume", description: "Resume status updates" },
   { long: "logs", description: "Show recent log lines and follow new ones" },

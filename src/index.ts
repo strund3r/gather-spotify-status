@@ -125,7 +125,7 @@ async function runOneShot(flags: Flags): Promise<Outcome | "none"> {
     if (flags.setup) await setupCommand();
     if (flags.setConfig.length) await setConfigCommand(flags.setConfig);
     if (runningInstance()) {
-      console.log(out.dim(`Restart ${APP_NAME} (${APP_NAME} --stop && ${APP_NAME}) to apply new credentials.`));
+      console.log(out.dim(`Restart ${APP_NAME} (${APP_NAME} --restart) to apply new credentials.`));
     }
     return 0;
   }
@@ -196,11 +196,15 @@ async function start(flags: Flags): Promise<Outcome> {
 
   const running = runningInstance();
   if (running) {
-    if (flags.autostartRun) return 0; // already up; nothing to do
-    console.error(
-      `${err.yellow(`Already running v${running.version} (PID ${running.pid}).`)} Stop it with: ${err.cyan(`${APP_NAME} --stop`)}`,
-    );
-    return 1;
+    if (flags.restart) {
+      if (!(await stopDaemon())) return 1;
+    } else {
+      if (flags.autostartRun) return 0; // already up; nothing to do
+      console.error(
+        `${err.yellow(`Already running v${running.version} (PID ${running.pid}).`)} Stop it with: ${err.cyan(`${APP_NAME} --stop`)}`,
+      );
+      return 1;
+    }
   }
 
   if (flags.autostartRun) await sleep(AUTOSTART_DELAY_MS);
