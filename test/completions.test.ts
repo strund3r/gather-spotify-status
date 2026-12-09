@@ -32,9 +32,11 @@ describe("isCompletionShell", () => {
 
 describe("generateCompletions", () => {
   const expectedFlags = [
+    "start",
     "status",
     "doctor",
     "stop",
+    "restart",
     "pause",
     "resume",
     "logs",
