@@ -10,6 +10,8 @@ describe("parseFlags", () => {
     expect(f.setConfig).toEqual([]);
     expect(f.setup).toBe(false);
     expect(f.doctor).toBe(false);
+    expect(f.start).toBe(false);
+    expect(f.restart).toBe(false);
     expect(f.checkUpdate).toBe(false);
     expect(f.update).toBe(false);
     expect(f.autostartRun).toBe(false);
@@ -28,6 +30,8 @@ describe("parseFlags", () => {
       doctor: true,
     });
     expect(f.stop).toBe(false);
+    expect(parseFlags(["--start"]).start).toBe(true);
+    expect(parseFlags(["--restart", "--debug"])).toMatchObject({ restart: true, debug: true });
     expect(parseFlags(["--update", "--check-update"])).toMatchObject({ update: true, checkUpdate: true });
   });
 

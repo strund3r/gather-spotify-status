@@ -197,9 +197,11 @@ At login it waits ~20 s for the network, then starts silently using your saved S
 ### Checking, pausing, stopping
 
 ```sh
+gather-spotify-status --start     # start in the background (same as running without flags)
 gather-spotify-status --status    # ● Running v1.0.0 (PID 12345) · connected   + what your status shows
 gather-spotify-status --pause     # clear your Gather status until you resume (e.g. for a meeting)
 gather-spotify-status --resume
+gather-spotify-status --restart   # restart it (or start if not running)
 gather-spotify-status --stop      # clears your Gather status and stops it (also on Windows)
 ```
 
@@ -259,9 +261,11 @@ To upgrade in place, run `gather-spotify-status --update`. It downloads the rele
 
 ```text
 Running instance:
+  --start             Start in the background (default when no action is given)
   --status            Show whether it's running, what it's showing, where the logs are
   --doctor            Run diagnostic checks on config, keychain, TLS, Spotify, and Gather
   --stop              Stop it (and clear your Gather status)
+  --restart           Restart the running instance (or start it if not running)
   --pause / --resume  Temporarily clear your status / show it again
   --logs [-n N]       Show the last N log lines (default 50) and follow new ones
   --foreground        Stay in this terminal instead of going to the background (Ctrl+C to stop)

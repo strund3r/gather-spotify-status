@@ -14,9 +14,11 @@ Usage: ${APP_NAME} [options]
 By default it logs in to Spotify (or reuses your saved login) and keeps running in the background.
 
 Running instance:
+  --start             Start in the background (default when no action is given)
   --status            Show whether it's running, what it's showing, where the logs are
   --doctor            Run diagnostic checks on config, keychain, TLS, Spotify, and Gather
   --stop              Stop it (and clear your Gather status)
+  --restart           Restart the running instance (or start it if not running)
   --pause / --resume  Temporarily clear your status / show it again
   --logs [-n N]       Show the last N log lines (default ${DEFAULT_LOG_LINES}) and follow new ones
   --foreground        Stay in this terminal instead of going to the background (Ctrl+C to stop)
@@ -56,7 +58,9 @@ export interface Flags {
   info?: "help" | "version" | "config-path";
   reset: boolean;
   insecure: boolean;
+  start: boolean;
   stop: boolean;
+  restart: boolean;
   status: boolean;
   doctor: boolean;
   foreground: boolean;
@@ -82,7 +86,9 @@ export interface Flags {
 const BOOLEAN_FLAGS = {
   "--reset": "reset",
   "--insecure": "insecure",
+  "--start": "start",
   "--stop": "stop",
+  "--restart": "restart",
   "--status": "status",
   "--doctor": "doctor",
   "--foreground": "foreground",
@@ -118,7 +124,9 @@ export function parseFlags(argv: readonly string[]): Flags {
   const flags: Flags = {
     reset: false,
     insecure: false,
+    start: false,
     stop: false,
+    restart: false,
     status: false,
     doctor: false,
     foreground: false,
