@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { autostartCommand, offerAutostart } from "./autostart";
 import { type Flags, HELP, parseFlags } from "./cli";
 import { err, out } from "./colors";
+import { generateCompletions, installCompletionsCommand } from "./completions";
 import {
   type Config,
   deleteRefreshToken,
@@ -269,6 +270,12 @@ async function main(argv: readonly string[]): Promise<Outcome> {
     case "config-path":
       console.log(configPath());
       return 0;
+  }
+
+  if (flags.completions) {
+    if (flags.completions === "install") return exitCode(installCompletionsCommand());
+    process.stdout.write(generateCompletions(flags.completions));
+    return 0;
   }
 
   if (process.env.GSS_DAEMON === "1") return runDaemon();

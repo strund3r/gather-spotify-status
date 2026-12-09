@@ -281,10 +281,33 @@ Setup:
   --readme            Open this README as a PDF (offline copy built into the app)
   --check-update      Check for a newer version
   --update            Download, verify, and install the latest version
+  --completions [SHELL]  Enable shell tab completions (or print script for bash, zsh, fish, powershell)
   --insecure          Disable TLS verification without asking (only if TLS checks fail)
   --no-install        Run this copy as-is; don't install/upgrade it
   -v, --version       Print the version
   -h, --help          Show help
+```
+
+### Shell completions
+
+Tab completions are configured automatically on install / first run (open a new terminal to use them), or whenever you run `gather-spotify-status --completions`.
+
+If you prefer to set them up manually (for example with `--no-install` or a different shell), print the script for `bash`, `zsh`, `fish`, or `powershell`:
+
+```bash
+# Bash (~/.bashrc)
+eval "$(gather-spotify-status --completions bash)"
+
+# Zsh (~/.zshrc)
+eval "$(gather-spotify-status --completions zsh)"
+
+# Fish (~/.config/fish/config.fish)
+gather-spotify-status --completions fish | source
+```
+
+```powershell
+# PowerShell ($PROFILE)
+Invoke-Expression (& gather-spotify-status --completions powershell | Out-String)
 ```
 
 ### Environment variables
